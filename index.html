@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080102">
+<title>CSS HORROR ANIMATION</title>
+<style>
+:root{color-scheme:dark;--pink:#ffb7bf;--red:#f00926;--eye:polygon(0.000% 53.000%,2.046% 47.639%,4.180% 42.559%,6.398% 37.760%,8.697% 33.247%,11.072% 29.020%,13.519% 25.083%,16.033% 21.438%,18.612% 18.086%,21.250% 15.031%,23.944% 12.275%,26.689% 9.819%,29.481% 7.667%,32.317% 5.820%,35.192% 4.281%,38.102% 3.052%,41.043% 2.136%,44.010% 1.534%,47.000% 1.250%,50.009% 1.285%,53.032% 1.642%,56.065% 2.323%,59.104% 3.330%,62.146% 4.666%,65.185% 6.333%,68.218% 8.334%,71.241% 10.670%,74.250% 13.344%,77.240% 16.358%,80.207% 19.715%,83.148% 23.417%,86.058% 27.466%,88.933% 31.864%,91.769% 36.615%,94.561% 41.719%,97.306% 47.180%,100.000% 53.000%,97.702% 57.706%,95.313% 62.156%,92.838% 66.349%,90.283% 70.284%,87.653% 73.960%,84.954% 77.375%,82.192% 80.529%,79.372% 83.420%,76.500% 86.047%,73.582% 88.409%,70.623% 90.505%,67.630% 92.333%,64.607% 93.893%,61.560% 95.184%,58.495% 96.203%,55.418% 96.951%,52.335% 97.425%,49.250% 97.625%,46.170% 97.550%,43.100% 97.198%,40.046% 96.568%,37.014% 95.659%,34.009% 94.470%,31.037% 93.000%,28.104% 91.247%,25.214% 89.211%,22.375% 86.891%,19.591% 84.284%,16.869% 81.390%,14.213% 78.208%,11.630% 74.737%,9.125% 70.975%,6.704% 66.922%,4.372% 62.576%,2.136% 57.935%);--star:polygon(50.000% 0.000%,50.613% 5.165%,51.213% 9.921%,51.820% 14.289%,52.454% 18.287%,53.132% 21.934%,53.875% 25.250%,54.701% 28.253%,55.630% 30.963%,56.680% 33.398%,57.870% 35.579%,59.221% 37.523%,60.750% 39.250%,62.477% 40.779%,64.421% 42.130%,66.602% 43.320%,69.037% 44.370%,71.747% 45.299%,74.750% 46.125%,78.066% 46.868%,81.713% 47.546%,85.711% 48.180%,90.079% 48.787%,94.835% 49.387%,100.000% 50.000%,94.835% 50.613%,90.079% 51.213%,85.711% 51.820%,81.713% 52.454%,78.066% 53.132%,74.750% 53.875%,71.747% 54.701%,69.037% 55.630%,66.602% 56.680%,64.421% 57.870%,62.477% 59.221%,60.750% 60.750%,59.221% 62.477%,57.870% 64.421%,56.680% 66.602%,55.630% 69.037%,54.701% 71.747%,53.875% 74.750%,53.132% 78.066%,52.454% 81.713%,51.820% 85.711%,51.213% 90.079%,50.613% 94.835%,50.000% 100.000%,49.387% 94.835%,48.787% 90.079%,48.180% 85.711%,47.546% 81.713%,46.868% 78.066%,46.125% 74.750%,45.299% 71.747%,44.370% 69.037%,43.320% 66.602%,42.130% 64.421%,40.779% 62.477%,39.250% 60.750%,37.523% 59.221%,35.579% 57.870%,33.398% 56.680%,30.963% 55.630%,28.253% 54.701%,25.250% 53.875%,21.934% 53.132%,18.287% 52.454%,14.289% 51.820%,9.921% 51.213%,5.165% 50.613%,0.000% 50.000%,5.165% 49.387%,9.921% 48.787%,14.289% 48.180%,18.287% 47.546%,21.934% 46.868%,25.250% 46.125%,28.253% 45.299%,30.963% 44.370%,33.398% 43.320%,35.579% 42.130%,37.523% 40.779%,39.250% 39.250%,40.779% 37.523%,42.130% 35.579%,43.320% 33.398%,44.370% 30.963%,45.299% 28.253%,46.125% 25.250%,46.868% 21.934%,47.546% 18.287%,48.180% 14.289%,48.787% 9.921%,49.387% 5.165%)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#080102}body{font-family:Arial,sans-serif;color:#e6bfc2;overflow:hidden}
+.scene{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 48%,#260508 0,#100203 35%,#080102 70%)}
+.scene::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:12;box-shadow:inset 0 0 15vw 5vw #0009;opacity:.6}
+main{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.art{position:relative;width:min(760px,96vw,103svh);aspect-ratio:1;--ix:0px;--iy:0px;animation:levitate 7s ease-in-out infinite}
+.halo{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(ellipse,#c6001c42 0,#9e001d20 38%,transparent 68%);filter:blur(26px);animation:breathe 5s ease-in-out infinite}
+.eye-aura{position:absolute;left:18%;top:35%;width:64%;height:35%;background:#fa002c;clip-path:var(--eye);filter:blur(28px)}
+.eye-glow{position:absolute;inset:0;filter:drop-shadow(0 0 12px #ff0a3360) drop-shadow(0 0 43px #bd001e65)}
+.eye-outline{position:absolute;left:18%;top:33.5%;width:64%;height:37.5%;background:linear-gradient(180deg,#21090d 10%,#3b0d16 54%,#180609 100%);clip-path:var(--eye)}
+.eye-opening{position:absolute;left:19.1%;top:35.8%;width:61.8%;height:33%;transform-origin:50% 52%;animation:blink 9s infinite}
+.sclera{position:absolute;inset:0;overflow:hidden;clip-path:var(--eye);background:radial-gradient(ellipse at 48% 44%,#ffd3d5 0,#ffb5be 42%,#ff7488 100%);box-shadow:inset 0 8px 35px #b60924}
+.sclera::before{content:"";position:absolute;inset:0;background:linear-gradient(175deg,#72091e30,transparent 30%,transparent 75%,#e7073860)}
+.iris-holder{position:absolute;inset:0;transform:translate(var(--ix),var(--iy));will-change:transform}
+.iris{position:absolute;left:29%;top:3%;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 39% 36%,#49101b 0,#390d17 29%,#4c0d1d 47%,#7a1024 72%,#b51c34 100%);box-shadow:inset 12px 8px 26px #ea30473b,inset -13px -17px 29px #090307ba,0 0 2px #a52939}
+.iris::before{content:"";position:absolute;inset:25%;border-radius:49% 47% 46% 48%;background:radial-gradient(circle at 40% 30%,#1c0a11,#10080d 72%);box-shadow:0 0 13px 7px #270a1480}
+.iris::after{content:"";position:absolute;left:14%;top:12%;width:30%;height:20%;border-radius:50%;background:radial-gradient(ellipse,#f3b4b51e,transparent 70%);filter:blur(6px)}
+.lower-glow{position:absolute;left:39%;top:62%;width:37%;height:5%;background:#ef0027;filter:blur(26px);opacity:.48}
+.tear{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 2px 7px #b6002030)}
+.tear::before{content:"";position:absolute;inset:0;clip-path:polygon(60.8202% 68.1546%,61.0937% 68.0669%,61.3667% 67.9773%,61.6394% 67.8856%,61.9117% 67.7918%,62.1836% 67.6961%,62.4551% 67.5983%,62.7262% 67.4985%,62.9968% 67.3967%,63.2670% 67.2929%,63.5367% 67.1871%,63.8060% 67.0793%,64.0748% 66.9694%,64.3432% 66.8576%,64.6110% 66.7437%,64.8783% 66.6278%,65.1451% 66.5099%,65.4114% 66.3900%,65.6772% 66.2681%,65.9424% 66.1442%,66.2070% 66.0183%,66.4711% 65.8904%,66.7346% 65.7605%,66.9975% 65.6286%,67.2598% 65.4947%,67.5216% 65.3588%,67.7827% 65.2209%,68.0431% 65.0811%,68.3030% 64.9392%,68.5622% 64.7953%,68.8207% 64.6495%,69.0785% 64.5016%,69.3357% 64.3518%,69.5922% 64.2000%,69.8480% 64.0462%,70.1031% 63.8904%,70.3574% 63.7326%,70.6111% 63.5729%,70.8640% 63.4112%,71.1161% 63.2475%,71.3675% 63.0818%,71.6181% 62.9141%,71.8679% 62.7445%,72.1169% 62.5729%,72.3651% 62.3993%,72.6125% 62.2238%,72.8591% 62.0463%,73.1049% 61.8668%,73.3498% 61.6853%,73.5938% 61.5019%,73.8370% 61.3165%,74.0793% 61.1292%,74.3208% 60.9399%,74.5613% 60.7486%,74.8009% 60.5554%,75.0396% 60.3602%,75.2774% 60.1630%,75.5142% 59.9639%,75.7501% 59.7629%,75.9851% 59.5599%,76.2190% 59.3549%,76.4520% 59.1480%,76.6840% 58.9391%,76.9150% 58.7283%,77.1450% 58.5155%,77.3740% 58.3008%,77.6020% 58.0842%,77.8289% 57.8656%,78.0547% 57.6450%,78.2795% 57.4226%,78.5032% 57.1981%,78.7259% 56.9718%,78.9474% 56.7435%,79.1679% 56.5133%,79.3872% 56.2811%,79.6054% 56.0470%,79.8225% 55.8110%,80.0384% 55.5730%,80.2532% 55.3331%,80.4668% 55.0913%,80.6792% 54.8475%,80.6151% 55.0248%,80.5286% 55.2112%,80.4206% 55.4067%,80.2923% 55.6107%,80.1448% 55.8230%,79.9791% 56.0433%,79.7962% 56.2713%,79.5974% 56.5066%,79.3836% 56.7489%,79.1559% 56.9979%,78.9154% 57.2533%,78.6632% 57.5148%,78.4004% 57.7820%,78.1279% 58.0546%,77.8469% 58.3323%,77.5585% 58.6148%,77.2638% 58.9018%,76.9638% 59.1929%,76.6595% 59.4878%,76.3521% 59.7863%,76.0427% 60.0879%,75.7322% 60.3924%,75.4219% 60.6994%,75.1127% 61.0087%,74.8057% 61.3199%,74.5021% 61.6327%,74.2028% 61.9468%,73.9090% 62.2618%,73.6217% 62.5774%,73.3421% 62.8934%,73.0711% 63.2093%,72.8098% 63.5249%,72.5594% 63.8399%,72.3209% 64.1539%,72.0954% 64.4667%,71.8839% 64.7778%,71.6876% 65.0871%,71.5074% 65.3940%,71.3445% 65.6985%,71.2000% 66.0000%,71.0989% 66.3000%,71.0055% 66.5999%,70.9196% 66.8997%,70.8411% 67.1994%,70.7697% 67.4988%,70.7053% 67.7980%,70.6478% 68.0968%,70.5968% 68.3952%,70.5523% 68.6932%,70.5141% 68.9906%,70.4819% 69.2875%,70.4557% 69.5838%,70.4352% 69.8794%,70.4203% 70.1743%,70.4107% 70.4684%,70.4064% 70.7616%,70.4071% 71.0539%,70.4126% 71.3453%,70.4228% 71.6357%,70.4375% 71.9250%,70.4565% 72.2132%,70.4796% 72.5002%,70.5067% 72.7859%,70.5376% 73.0704%,70.5721% 73.3535%,70.6100% 73.6352%,70.6511% 73.9155%,70.6953% 74.1942%,70.7424% 74.4714%,70.7922% 74.7469%,70.8445% 75.0207%,70.8992% 75.2928%,70.9561% 75.5631%,71.0149% 75.8315%,71.0756% 76.0980%,71.1379% 76.3626%,71.2017% 76.6251%,71.2667% 76.8856%,71.3329% 77.1439%,71.4000% 77.4000%,71.5199% 77.7797%,71.6105% 78.1388%,71.6734% 78.4775%,71.7100% 78.7958%,71.7219% 79.0938%,71.7105% 79.3714%,71.6774% 79.6290%,71.6240% 79.8664%,71.5519% 80.0838%,71.4625% 80.2813%,71.3574% 80.4588%,71.2380% 80.6166%,71.1059% 80.7547%,70.9625% 80.8730%,70.8094% 80.9719%,70.6480% 81.0512%,70.4799% 81.1111%,70.3065% 81.1517%,70.1294% 81.1729%,69.9500% 81.1750%,69.7699% 81.1579%,69.5905% 81.1218%,69.4134% 81.0668%,69.2400% 80.9928%,69.0719% 80.9000%,68.9105% 80.7884%,68.7574% 80.6582%,68.6140% 80.5094%,68.4819% 80.3420%,68.3625% 80.1563%,68.2574% 79.9521%,68.1680% 79.7296%,68.0959% 79.4889%,68.0425% 79.2301%,68.0094% 78.9531%,67.9980% 78.6582%,68.0099% 78.3453%,68.0465% 78.0146%,68.1094% 77.6662%,68.2000% 77.3000%,68.2848% 76.9068%,68.3592% 76.5222%,68.4236% 76.1462%,68.4780% 75.7787%,68.5227% 75.4197%,68.5577% 75.0692%,68.5835% 74.7272%,68.6000% 74.3936%,68.6075% 74.0684%,68.6063% 73.7516%,68.5963% 73.4431%,68.5780% 73.1429%,68.5514% 72.8510%,68.5168% 72.5674%,68.4742% 72.2920%,68.4240% 72.0248%,68.3663% 71.7658%,68.3013% 71.5149%,68.2291% 71.2722%,68.1500% 71.0375%,68.0642% 70.8109%,67.9718% 70.5923%,67.8730% 70.3818%,67.7680% 70.1792%,67.6570% 69.9846%,67.5403% 69.7979%,67.4178% 69.6190%,67.2900% 69.4481%,67.1569% 69.2850%,67.0188% 69.1297%,66.8757% 68.9822%,66.7280% 68.8424%,66.5758% 68.7104%,66.4193% 68.5860%,66.2586% 68.4693%,66.0940% 68.3603%,65.9257% 68.2589%,65.7537% 68.1650%,65.5785% 68.0788%,65.4000% 68.0000%,65.2660% 67.9511%,65.1338% 67.9092%,65.0035% 67.8740%,64.8749% 67.8450%,64.7479% 67.8221%,64.6226% 67.8048%,64.4988% 67.7927%,64.3765% 67.7857%,64.2556% 67.7832%,64.1360% 67.7851%,64.0176% 67.7909%,63.9005% 67.8003%,63.7844% 67.8130%,63.6694% 67.8286%,63.5554% 67.8468%,63.4423% 67.8672%,63.3300% 67.8896%,63.2186% 67.9135%,63.1078% 67.9387%,62.9976% 67.9648%,62.8880% 67.9914%,62.7789% 68.0183%,62.6702% 68.0451%,62.5619% 68.0714%,62.4539% 68.0969%,62.3460% 68.1213%,62.2383% 68.1442%,62.1307% 68.1653%,62.0231% 68.1843%,61.9155% 68.2008%,61.8077% 68.2144%,61.6997% 68.2249%,61.5914% 68.2319%,61.4828% 68.2351%,61.3738% 68.2341%,61.2643% 68.2286%,61.1543% 68.2182%,61.0436% 68.2026%,60.9323% 68.1816%,60.8202% 68.1546%);background:radial-gradient(ellipse at 75% 57%,#f90b2a 0,#c80322 8%,#850017 18%,#39020b 32%);animation:tear 5s ease-in-out infinite}
+.tear::after{content:"";position:absolute;left:66%;top:64%;width:5%;height:4%;border-radius:50%;background:#ff1a3720;filter:blur(5px)}
+.star-position{position:absolute;z-index:8;left:50%;top:50%;width:29%;aspect-ratio:1;transform:translate(calc(-50% + var(--sx,95px)),calc(-50% + var(--sy,-75px)));will-change:transform;pointer-events:none}
+.star-bloom{position:absolute;inset:-28%;background:radial-gradient(circle,#ff31585c,transparent 57%);animation:star-glow 3s ease-in-out infinite}
+.star{position:absolute;inset:0;filter:drop-shadow(0 0 4px #ffd1d7) drop-shadow(0 0 19px #ff073b9c);transform:rotate(var(--angle,-22deg));will-change:transform}
+.star::before{content:"";position:absolute;inset:0;clip-path:var(--star);background:radial-gradient(circle,#fff3ed 0,#ffe0df 35%,#ffb7c1 65%,#ff4c6c 100%)}
+.dust{position:absolute;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(1px 1px at 14% 32%,#b86b6b 50%,transparent),radial-gradient(1px 1px at 81% 59%,#bc7474 50%,transparent),radial-gradient(1px 1px at 66% 19%,#bc7474 50%,transparent),radial-gradient(1px 1px at 26% 76%,#bc7474 50%,transparent);animation:drift 18s ease-in-out infinite alternate}
+.paused .art,.paused .art *,.paused .art *::before,.paused .dust{animation-play-state:paused!important}
+@keyframes blink{0%,43%,47%,100%{transform:scaleY(1)}44.7%,45.3%{transform:scaleY(.025)}}
+@keyframes levitate{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -9px;rotate:0deg}}
+@keyframes breathe{0%,100%{opacity:.65;scale:.95}50%{opacity:1;scale:1.07}}
+@keyframes tear{0%,100%{filter:brightness(.94)}50%{filter:brightness(1.08)}}
+@keyframes star-glow{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes drift{from{translate:0 12px}to{translate:8px -14px}}
+@media(max-width:600px){.art{width:100vw;max-width:720px;flex-shrink:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.art{rotate:0deg}}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+<main aria-label="Анимированный тёмно-красный глаз со светящейся звездой">
+<div class="art" id="art" aria-hidden="true">
+<div class="halo"></div><div class="eye-aura"></div>
+<div class="eye-glow"><div class="eye-outline"></div><div class="eye-opening"><div class="sclera"><div class="iris-holder"><div class="iris"></div></div></div></div></div>
+<div class="lower-glow"></div><div class="tear"></div>
+<div class="star-position"><div class="star-bloom"></div><div class="star"></div></div>
+</div>
+</main><div class="dust"></div>
+</div>
+<script>
+const art=document.getElementById('art'),scene=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=reduce.matches,active=false,last=0,sx=95,sy=-75,ix=0,iy=0,angle=-22,tx=95,ty=-75,frame=0;
+function target(e){const r=art.getBoundingClientRect();tx=Math.max(-r.width*.44,Math.min(r.width*.44,e.clientX-r.left-r.width/2));ty=Math.max(-r.height*.4,Math.min(r.height*.4,e.clientY-r.top-r.height/2));active=true;last=performance.now();}
+window.addEventListener('pointermove',target,{passive:true});
+window.addEventListener('pointerdown',target,{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{active=false});
+window.addEventListener('blur',()=>{active=false});
+function tick(now){const dt=Math.min((now-(frame||now))/16.667,3);frame=now;
+if(!paused&&!document.hidden){
+ const size=art.clientWidth;
+ if(!active||now-last>2600){tx=Math.cos(now*.00043)*size*.25;ty=Math.sin(now*.00057)*size*.17;}
+ const ease=1-Math.pow(.935,dt);sx+=(tx-sx)*ease;sy+=(ty-sy)*ease;
+ const ex=Math.max(-size*.065,Math.min(size*.065,sx*.26)),ey=Math.max(-size*.025,Math.min(size*.025,sy*.14));
+ ix+=(ex-ix)*(1-Math.pow(.95,dt));iy+=(ey-iy)*(1-Math.pow(.95,dt));angle+=dt*.16;
+ art.style.setProperty('--sx',sx+'px');art.style.setProperty('--sy',sy+'px');art.style.setProperty('--ix',ix+'px');art.style.setProperty('--iy',iy+'px');art.style.setProperty('--angle',angle+'deg');
+}requestAnimationFrame(tick);}
+function sync(){scene.classList.toggle('paused',paused)}
+reduce.addEventListener('change',e=>{paused=e.matches;sync()});
+sync();requestAnimationFrame(tick);
+</script>
+</body></html>
